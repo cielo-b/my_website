@@ -1,36 +1,39 @@
-export interface Skill {
-  name: string;
-  percentage: number;
+export interface SkillGroup {
+  category: string;
+  items: string[];
 }
 
 export interface Experience {
   year: string;
   title: string;
   company: string;
+  type?: string;
   description: string;
-  position: 'left' | 'right';
+  highlights?: string[];
+  tags?: string[];
+  current?: boolean;
+}
+
+export interface Education {
+  period: string;
+  program: string;
+  institution: string;
 }
 
 export interface Service {
-  icon: string;
+  id: string;
   title: string;
   description: string;
-  delay: string;
+  highlights: string[];
 }
 
-export interface PortfolioItem {
-  id: number;
+export interface PrivateSystem {
+  id: string;
+  domain: string;
   title: string;
-  description?: string;
-  image: string;
-  url: string;
-  github?: string;
-  category: string;
-  delay: string;
-  technologies?: string[];
-  features?: string[];
-  status?: 'completed' | 'in-progress' | 'maintenance';
-  year?: string;
+  summary: string;
+  stack: string[];
+  scope: string;
 }
 
 export interface ContactForm {
@@ -38,4 +41,4 @@ export interface ContactForm {
   email: string;
   subject: string;
   message: string;
-} 
+}

@@ -1,298 +1,202 @@
-import { Skill, Experience, Service, PortfolioItem } from '../types/portfolio';
+import { SkillGroup, Experience, Education, Service, PrivateSystem } from '../types/portfolio';
 
-export const skills: Skill[] = [
-  { name: 'Backend Development', percentage: 95 },
-  { name: 'Frontend Development', percentage: 90 },
-  { name: 'Mobile Apps Development', percentage: 85 },
-  { name: 'HTML/CSS3', percentage: 99 },
-  { name: 'Javascript', percentage: 95 },
-  { name: 'Java', percentage: 90 },
-  { name: 'Go', percentage: 90 },
-  { name: 'Kotlin', percentage: 90 },
-  { name: 'Python', percentage: 90 },
-  { name: 'PHP', percentage: 85 },
-  { name: 'C/C++', percentage: 80 },
+export const profile = {
+  name: 'Regis Dieu Merci Irumva',
+  shortName: 'D Regis',
+  initials: 'DR',
+  role: 'Backend & DevOps Engineer',
+  location: 'Kigali, Rwanda',
+  email: 'irumvaregisdmc@gmail.com',
+  phone: '0780011231',
+  availability: 'Open to remote & European/CAT hours',
+  bio: 'Backend and DevOps engineer with 5+ years building and shipping cloud-native applications. Strongest at the seam between backend and infrastructure—designing NestJS and Spring Boot services, containerising them, and running them on Kubernetes with ArgoCD-based delivery.',
+  languages: ['Kinyarwanda (native)', 'English (fluent)', 'French (basic)', 'Kiswahili (basic)'],
+  socials: {
+    github: 'https://github.com/cielo-b',
+    linkedin: 'https://www.linkedin.com/in/d-regis-9aa310255/',
+    twitter: 'https://twitter.com/DregisMerci',
+  },
+};
+
+export const skillGroups: SkillGroup[] = [
+  {
+    category: 'Backend',
+    items: ['Node.js', 'NestJS', 'Java / Spring Boot', 'PHP / Laravel', 'Python (Django, FastAPI, Flask)', 'REST APIs', 'Socket.io'],
+  },
+  {
+    category: 'DevOps & Cloud',
+    items: ['Docker', 'Kubernetes', 'ArgoCD', 'Jenkins', 'GitHub Actions', 'GitLab CI/CD', 'AWS', 'Cloudflare', 'Linux'],
+  },
+  {
+    category: 'Frontend & Mobile',
+    items: ['Next.js', 'React', 'React Native', 'TypeScript', 'Tailwind CSS'],
+  },
+  {
+    category: 'Data, Monitoring & Also',
+    items: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'Prometheus', 'Grafana', 'Go', 'C / C++ / C#'],
+  },
 ];
 
 export const experiences: Experience[] = [
   {
-    year: 'May 2025 - now',
-    title: 'SDK and Laravel Developer',
-    company: 'Snack Sprint',
-    description: 'Working on innovative vending machine solutions using Java SDK for hardware integration and Laravel for robust backend systems. Focused on creating seamless user experiences and reliable payment processing systems.',
-    position: 'right'
+    year: 'Sep 2025 – Present',
+    title: 'Senior Fullstack & DevOps Engineer',
+    company: 'RMSoft',
+    type: 'Contract',
+    description:
+      'Migrated legacy monolithic services into containerised, cloud-native deployments on Kubernetes with GitOps delivery through ArgoCD, cutting build and response times by 30–50%.',
+    highlights: [
+      'Tuned PostgreSQL query performance and load balancing for thousands of daily users',
+      'Refactored NestJS backend and Next.js frontend services for maintainability',
+    ],
+    tags: ['Kubernetes', 'ArgoCD', 'NestJS', 'Next.js', 'PostgreSQL'],
+    current: true,
   },
   {
-    year: 'Aug 2024 - now',
-    title: 'Lead Backend Developer',
-    company: 'Rwanda TVET Board (RTB)',
-    description: 'Working as a Lead backend developer and DevOps Engineer for RTB on the E-Learning and MIS system.',
-    position: 'left'
+    year: 'Aug 2025 – Dec 2025',
+    title: 'Lead Backend & DevOps Engineer',
+    company: 'TV1',
+    type: 'Internship',
+    description:
+      'Built a Management Information System from the ground up to run stock and staff workflows, owning backend architecture, CI/CD, and observability end to end.',
+    highlights: [
+      'Built the first CI/CD pipeline with Jenkins, Docker, and ArgoCD (5–10 min automated releases)',
+      'Stood up Prometheus and Grafana dashboards to catch issues before users reported them',
+    ],
+    tags: ['Jenkins', 'Docker', 'ArgoCD', 'Prometheus', 'Grafana'],
   },
-
   {
-    year: 'Jan 2024 - now',
-    title: 'Backend and Mobile app Developer',
+    year: 'Jan 2025 – Jan 2026',
+    title: 'Senior NestJS & React Native Developer',
     company: 'Aguura',
-    description: 'Passionate Backend and Mobile app Developer at Aguura, specialized in Nest.js and Reactnative and crafting seamless user interfaces with high performant backend apis.',
-    position: 'right'
+    type: 'Personal startup',
+    description:
+      'Built high-concurrency REST APIs in NestJS serving a cross-platform React Native application with real-time Socket.io features.',
+    tags: ['NestJS', 'React Native', 'Socket.io', 'TypeScript'],
   },
   {
-    year: 'Jan 2025 - May 2025',
-    title: 'Frontend Developer',
-    company: 'Insight Nexus',
-    description: 'Working as a frontend developer for InsihtNexus team on the portifolio platform.',
-    position: 'left'
+    year: 'Aug 2024 – Sep 2025',
+    title: 'Java SDK & Laravel Developer',
+    company: 'Snack Sprint',
+    type: 'Contract · Remote',
+    description:
+      'Integrated a Java Android SDK with a Laravel backend to run secure payments on automated vending hardware and maintained fleet infrastructure.',
+    tags: ['Java Android SDK', 'Laravel', 'Payments', 'IoT'],
   },
+  {
+    year: 'Jun 2024 – Sep 2025',
+    title: 'Backend & DevOps Engineer',
+    company: 'Rwanda TVET Board (RTB)',
+    type: 'Internship',
+    description:
+      'Developed Grant Management and E-Training platforms used across TVET institutions on Spring Boot and NestJS, managing production Kubernetes & ArgoCD deployments.',
+    tags: ['Spring Boot', 'NestJS', 'Kubernetes', 'ArgoCD'],
+  },
+  {
+    year: 'Jan 2024 – Jan 2025',
+    title: 'Frontend Engineer',
+    company: 'InsightNexus',
+    type: 'Remote',
+    description:
+      'Led the frontend build of the company portfolio platform in Next.js and deployed on AWS and Cloudflare for low-latency global delivery.',
+    tags: ['Next.js', 'AWS', 'Cloudflare', 'TypeScript'],
+  },
+  {
+    year: 'Jun 2024 – Jul 2024',
+    title: 'Backend Developer',
+    company: 'Mashirika',
+    description:
+      'Built the Ubumuntu Arts Festival management system in NestJS from concept to launch, designing subscription and event logic for peak festival traffic.',
+    tags: ['NestJS', 'Node.js', 'Event Systems'],
+  },
+];
 
+export const education: Education[] = [
   {
-    year: 'July 2023 - Jan 2024',
-    title: 'Backend Developer',
-    company: 'Rangurura Project',
-    description: 'Backend Developer at Rangurura Team skilling in Java(Springboot) and Node.js, focusing on architecting robust server-side solutions.',
-    position: 'right'
+    period: 'Sep 2022 – Jul 2025',
+    program: 'Software Programming & Embedded Systems (SPE)',
+    institution: 'Rwanda Coding Academy',
   },
   {
-    year: 'May 2022 - Jan 2023',
-    title: 'Backend Developer',
-    company: 'Vista Innovations',
-    description: 'Experiencing Backend Developer at Vista Innovations adept in Nest.js and Node.js, dedicating to building scalable and efficient server-side solutions.',
-    position: 'left'
-  },
-  {
-    year: 'May 2022 - Dec 2022',
-    title: 'Frontend Developer',
-    company: 'RODI Rwanda',
-    description: 'As a Frontend Developer at RODI Rwanda, I specialized in crafting web user interface using React.js, ensuring optimal performance and a seamless user experience.',
-    position: 'right'
+    period: 'Jan 2019 – Aug 2022',
+    program: 'Ordinary Level',
+    institution: "Groupe Scolaire Officiel de Butare (Indatwa n'Inkesha)",
   },
 ];
 
 export const services: Service[] = [
   {
-    icon: 'fa-laptop-code',
-    title: 'Web Development',
-    description: "I'm a web developer skilled in Java, Go, Python, Flask, Django, Node.js, TypeScript, Nest.js, PHP, React, and Next.js. My expertise spans both front-end and back-end, enabling the creation of robust, scalable solutions.",
-    delay: '0.2s'
+    id: 'backend',
+    title: 'Backend & API Architecture',
+    description:
+      'Designing high-concurrency REST APIs and real-time services in NestJS, Spring Boot, Laravel, and Python (Django, FastAPI, Flask) with PostgreSQL and Redis.',
+    highlights: ['NestJS & Spring Boot', 'PostgreSQL Tuning', 'Socket.io & Real-Time'],
   },
   {
-    icon: 'fab fa-android',
-    title: 'Mobile Apps Development',
-    description: "I specialize in mobile app development using React Native for cross-platform efficiency. On Android, I'm proficient in Kotlin and Java, creating native, performance-driven applications.",
-    delay: '0.4s'
+    id: 'devops',
+    title: 'Kubernetes, GitOps & Observability',
+    description:
+      'Containerising monoliths and microservices into cloud-native Kubernetes deployments with ArgoCD, Jenkins, GitHub Actions, Prometheus, and Grafana.',
+    highlights: ['Kubernetes & ArgoCD', 'CI/CD Pipelines (5–10m)', 'Prometheus & Grafana'],
   },
   {
-    icon: 'fas fa-mobile-alt',
-    title: 'Responsive Web Design',
-    description: 'In responsive design, I leverage Bootstrap and Tailwind CSS to create visually appealing interfaces that seamlessly adapt to diverse devices, ensuring optimal user experiences across desktops, tablets, and mobile devices.',
-    delay: '0.6s'
+    id: 'fullstack',
+    title: 'Full Stack & Mobile Delivery',
+    description:
+      'Shipping end-to-end web and mobile products in Next.js, React, React Native, and TypeScript deployed on AWS and Cloudflare.',
+    highlights: ['Next.js & TypeScript', 'React Native Apps', 'AWS & Cloudflare'],
   },
   {
-    icon: 'fa-laptop-code',
-    title: 'Competitive Programming',
-    description: 'With proficiency in C++, Java, Python, and Go, I excel in competitive programming, employing strong problem-solving skills and algorithmic expertise.',
-    delay: '0.6s'
+    id: 'systems',
+    title: 'Hardware SDKs & Embedded Systems',
+    description:
+      'Bridging hardware and cloud backends—from Java Android SDK payment integrations on vending fleets to low-level systems in Go, C, C++, and C#.',
+    highlights: ['Java Android SDK', 'IoT Fleet Reliability', 'Go / C / C++'],
   },
 ];
 
-export const portfolioItems: PortfolioItem[] = [
+export const privateSystems: PrivateSystem[] = [
   {
-    id: 1,
-    title: 'RTB GMS Application',
-    description: 'Comprehensive Grant Management System for Rwanda TVET Board, streamlining the entire grant lifecycle from application to disbursement with advanced reporting and analytics.',
-    image: '/images/gms.png',
-    url: 'https://gms.sdfrwanda.rw/',
-    category: 'filter-2',
-    delay: '0.2s',
-    technologies: ['Django', 'Python', 'PostgreSQL', 'Bootstrap', 'JavaScript'],
-    features: [
-      'Grant application management',
-      'Multi-stage approval workflow',
-      'Real-time reporting dashboard',
-      'Document management system',
-      'Email notifications'
-    ],
-    status: 'completed',
-    year: '2024'
+    id: 'rmsoft',
+    domain: 'Cloud-Native & GitOps',
+    title: 'Monolith-to-Kubernetes Migration & Tuning',
+    summary:
+      'Migrated legacy monolithic services to containerised Kubernetes with ArgoCD GitOps delivery, tuned PostgreSQL for thousands of daily users, and cut build/response times by 30–50%.',
+    stack: ['Kubernetes', 'ArgoCD', 'NestJS', 'Next.js', 'PostgreSQL'],
+    scope: 'Production · RMSoft',
   },
   {
-    id: 2,
-    title: 'Insight Nexus',
-    description: 'Modern portfolio platform and business showcase website with interactive components, advanced animations, and responsive design for professional presentation.',
-    image: '/images/in.png',
-    url: 'https://insightnexus.africa/',
-    category: 'filter-3',
-    delay: '0.4s',
-    technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Next.js'],
-    features: [
-      'Interactive portfolio showcase',
-      'Advanced animations',
-      'Responsive design',
-      'Contact form integration',
-      'SEO optimized'
-    ],
-    status: 'completed',
-    year: '2024'
+    id: 'tv1-mis',
+    domain: 'Media MIS & Observability',
+    title: 'Stock & Staff MIS with Automated CI/CD',
+    summary:
+      'Architected an end-to-end MIS backend, replaced manual releases with 5–10 minute Jenkins/Docker/ArgoCD pipelines, and deployed Prometheus & Grafana monitoring.',
+    stack: ['Jenkins', 'Docker', 'ArgoCD', 'Prometheus', 'Grafana'],
+    scope: 'Production · TV1',
   },
   {
-    id: 3,
-    title: 'Aguura Platform',
-    description: 'Comprehensive business platform with mobile and web applications, featuring real-time data synchronization, advanced user management, and scalable architecture.',
-    image: '/images/aguura.png',
-    url: 'https://aguura.com/',
-    category: 'filter-3',
-    delay: '1s',
-    technologies: ['Nest.js', 'React Native', 'PostgreSQL', 'TypeScript', 'Redis'],
-    features: [
-      'Cross-platform mobile app',
-      'Real-time data sync',
-      'Advanced user management',
-      'API-first architecture',
-      'Cloud deployment'
-    ],
-    status: 'completed',
-    year: '2024'
+    id: 'rtb-edtech',
+    domain: 'GovTech & National EdTech',
+    title: 'TVET Grant Management & E-Training',
+    summary:
+      'Built national Grant Management and E-Training platforms on Spring Boot and NestJS, sized on Kubernetes + ArgoCD to hold up under peak evaluation-period traffic.',
+    stack: ['Spring Boot', 'NestJS', 'Kubernetes', 'ArgoCD'],
+    scope: 'Production · Rwanda TVET Board',
   },
   {
-    id: 4,
-    title: 'TVET Management System',
-    description: 'Comprehensive educational management platform for technical and vocational training institutions, handling student enrollment, course management, and certification processes.',
-    image: '/images/t.png',
-    url: 'https://tvetmanagement.rtb.gov.rw/',
-    category: 'filter-3',
-    delay: '1.4s',
-    technologies: ['Spring Boot', 'Java', 'React.js', 'MySQL', 'Apache Tomcat'],
-    features: [
-      'Student management system',
-      'Course enrollment tracking',
-      'Digital certification',
-      'Progress monitoring',
-      'Automated reporting'
-    ],
-    status: 'completed',
-    year: '2024'
-  },
-  {
-    id: 5,
-    title: 'ICI Trainers TVET Management System',
-    description: 'Specialized training management system for ICI trainers, featuring comprehensive course tracking, trainer evaluation, and certification management capabilities.',
-    image: '/images/ici.png',
-    url: 'http://197.243.26.64:9020/',
-    category: 'filter-3',
-    delay: '1.4s',
-    technologies: ['Spring Boot', 'Java', 'Angular', 'PostgreSQL', 'Docker'],
-    features: [
-      'Trainer management portal',
-      'Course scheduling system',
-      'Performance analytics',
-      'Certification tracking',
-      'Resource management'
-    ],
-    status: 'completed',
-    year: '2024'
-  },
-  {
-    id: 6,
-    title: 'Snack Sprint Vending Platform',
-    description: 'Innovative vending machine management platform with IoT integration, real-time inventory tracking, and mobile payment processing for modern snack distribution.',
-    image: '/images/snack.png',
-    url: 'https://snacksprintcommunity.com/',
-    category: 'filter-3',
-    delay: '1.4s',
-    technologies: ['Laravel', 'Java SDK', 'React.js', 'IoT Integration', 'Payment APIs'],
-    features: [
-      'IoT vending machine control',
-      'Real-time inventory tracking',
-      'Mobile payment integration',
-      'Analytics dashboard',
-      'Remote monitoring'
-    ],
-    status: 'in-progress',
-    year: '2025'
-  },
-  {
-    id: 7,
-    title: 'Future School Platform',
-    description: 'Modern educational platform designed for the future of learning, featuring interactive coursework, progress tracking, and collaborative learning tools.',
-    image: '/images/future.png',
-    url: 'https://fwdalls-client.vercel.app',
-    category: 'filter-1',
-    delay: '0.0s',
-    technologies: ['React.js', 'Node.js', 'MongoDB', 'Socket.io', 'Express.js'],
-    features: [
-      'Interactive learning modules',
-      'Real-time collaboration',
-      'Progress tracking system',
-      'Video conferencing integration',
-      'Assignment management'
-    ],
-    status: 'completed',
-    year: '2023'
-  },
-  {
-    id: 8,
-    title: 'Digital eBook Platform',
-    description: 'Comprehensive digital library and eBook management system with advanced search capabilities, reading progress tracking, and social features for book enthusiasts.',
-    image: '/images/travel.png',
-    url: 'https://bookin.vercel.app/',
-    category: 'filter-1',
-    delay: '0.6s',
-    technologies: ['React.js', 'Firebase', 'Node.js', 'PDF.js', 'Stripe API'],
-    features: [
-      'Digital book library',
-      'Advanced search and filters',
-      'Reading progress tracking',
-      'Social book sharing',
-      'Secure payment processing'
-    ],
-    status: 'completed',
-    year: '2023'
-  },
-  {
-    id: 9,
-    title: 'RODI Rwanda Platform',
-    description: 'Professional business platform for RODI Rwanda, showcasing services, team information, and providing comprehensive business solutions with modern design.',
-    image: '/images/rodi.png',
-    url: 'https://rodirw-client-tan.vercel.app/',
-    category: 'filter-2',
-    delay: '0.8s',
-    technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Next.js', 'Vercel'],
-    features: [
-      'Professional business showcase',
-      'Service portfolio display',
-      'Team member profiles',
-      'Contact integration',
-      'SEO optimization'
-    ],
-    status: 'completed',
-    year: '2022'
-  },
-  {
-    id: 10,
-    title: 'Air B2B Booking Platform',
-    description: 'Modern booking platform inspired by Airbnb, featuring property listings, advanced search filters, booking management, and secure payment processing.',
-    image: '/images/air.jpg',
-    url: 'https://airbnb-mern-opal.vercel.app/',
-    category: 'filter-3',
-    delay: '2.2s',
-    technologies: ['MERN Stack', 'MongoDB', 'Express.js', 'React.js', 'Node.js'],
-    features: [
-      'Property listing management',
-      'Advanced search and filters',
-      'Booking system',
-      'User authentication',
-      'Payment integration'
-    ],
-    status: 'completed',
-    year: '2023'
+    id: 'snack-sprint',
+    domain: 'IoT & Payments',
+    title: 'Automated Vending Hardware SDK & Backend',
+    summary:
+      'Integrated a Java Android SDK with a Laravel backend to process secure payments on automated vending hardware while maintaining fleet uptime.',
+    stack: ['Java Android SDK', 'Laravel', 'Payment APIs'],
+    scope: 'Production · Snack Sprint',
   },
 ];
 
 export const typedStrings = [
-  'Backend Developer',
-  'Web Developer',
-  'Front End Developer',
-  'Mobile Apps Developer',
-  'Testing Engineer',
-  'Competitive Programmer'
-]; 
+  'Backend & DevOps Engineer',
+  'Kubernetes & ArgoCD Builder',
+  'NestJS & Spring Boot Architect',
+  'Full Stack & Mobile Developer',
+];
